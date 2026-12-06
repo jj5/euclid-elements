@@ -1,8 +1,12 @@
-<HTML><HEAD>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <TITLE>Euclid's Elements, Using the Geometry Applet</TITLE>
 <link rel="stylesheet" type="text/css" href="elements.css">
-<script src="elements.js"></script></HEAD>
-<BODY>
+<script src="elements.js"></script>
+<script src="geometry.js"></script></head>
+<body>
 
 <div id="header"></div>
 <script>loadHeader();</script>
@@ -11,8 +15,7 @@
 
 <p>The <a href="http://aleph0.clarku.edu/~djoyce/java/Geometry/Geometry.html">Geometry Applet</a> is used to illustrate the figures in the <i>Elements.</i> With the help of this applet, you can manipulate the figures by dragging points.
 
-<p>In order to take advantage of this applet, be sure that you have
-enabled Java on your browser.  If you disable Java, or if your browser is not Java-capable, then the illustrations in the elements will still appear, but as plain images.
+<p>The applet was originally written in Java.  It has been ported to JavaScript (<code>geometry.js</code>) and draws on an HTML5 canvas, so nothing needs to be installed or enabled.  If scripts are turned off in your browser, the illustrations will still appear, but as plain images.
 
 <p>If you click on a point in the figure, you can usually move it in some way. The free points, usually colored red, can be freely dragged about, and as they move, the rest of the diagram (except the other free points) will adjust appropriately.  Sliding points, usually colored orange, can be dragged about like the free points, except their motion is limited to either a straight line, a circle, a plane, or a sphere, depending on the point. Other points can be dragged to translate the entire diagram.  But if a pivot point appears, usually colored green, then the diagram will be rotated and scaled around that pivot point.
 
@@ -59,11 +62,7 @@ enabled Java on your browser.  If you disable Java, or if your browser is not Ja
 <param name=e[33] value="cube;polyhedron;parallelepiped;E,F,H,K;0;0;red;0">
 <param name=e[34] value="tet;polyhedron;tetrahedron;E,N,L,G;0;0;blue;random">
 </applet>
-</div>
-<script>
-if (!navigator.javaEnabled())
-  document.getElementById('ap1').innerHTML='<img src="bookXIII/propXIII15a.gif" alt="Cube and tetrahedron"><p>If you had java enabled, you would not see just this static image, and you would be able to drag the points around to change the diagram.';
-</script>
+</div>
 </center>
 
 <p>Note that you can&rsquo;t drag a point off the diagram, but frequently parts of the diagram will be moved off as you drag other points around.  But if you type <b>r</b> or the <b>space key</b> while the cursor is over the diagram, then the diagram will be reset to its original configuration.  
@@ -73,5 +72,5 @@ if (!navigator.javaEnabled())
 
 <div id="footer"></div>
 <script>loadFooter("1996, 1997");</script>
-</BODY>
-</HTML>
+</body>
+</html>

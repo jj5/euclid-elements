@@ -1,9 +1,13 @@
-<HTML><HEAD>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <TITLE>Euclid's Elements, Book IV, Proposition 11</TITLE>
 <link rel="stylesheet" type="text/css" href="../elements.css">
 <script src="../elements.js"></script>
-</HEAD>
-<BODY>
+<script src="../geometry.js"></script>
+</head>
+<body>
 
 <div id="header"></div>
 <script>loadHeader();</script>
@@ -47,11 +51,7 @@ To inscribe an equilateral and equiangular pentagon in a given circle.</div>
 <param name=e[15] value="F;point;similar;G,H,C,D,A">
 <param name=e[16] value="FGH;polygon;triangle;F,G,H;0;0;black;random">
 </applet>
-</div>
-<script>
-if (!navigator.javaEnabled()) document.getElementById('ap1').innerHTML =
-  '<img src="propIV11.gif" hspace=10 alt="IV11">';
-</script>
+</div>
 </div>
 
 <div class="just"><a href="../bookI/propI9.html">I.9</a></div>
@@ -122,11 +122,7 @@ The construction of this proposition is rather tedious to carry out. First, a li
 <param name=e[21] value="GH;line;connect;G,H;0;0;gray">
 <param name=e[22] value="HA;line;connect;H,A;0;0;gray">
 </applet>
-</div>
-<script>
-if (!navigator.javaEnabled()) document.getElementById('ap2').innerHTML =
-  '<img src="propIV11a.gif" hspace=10 alt="Richmonds construction">';
-</script>
+</div>
 </td></tr></table>
 
 
@@ -168,11 +164,7 @@ Consider the regular pentagon <i>ABCDE</i> constructed in this proposition.
 <param name=e[20] value="MNPQR;polygon;pentagon;M,N,P,Q,R;0;0;0;random">
 <param name=e[21] value="MPRNQ;polygon;pentagon;M,P,R,N,Q;0;0;black;random">
 </applet>
-</div>
-<script>
-if (!navigator.javaEnabled()) document.getElementById('ap3').innerHTML =
-  '<img src="propIV11b.gif" hspace=10 alt="a pentagram">';
-</script>
+</div>
 </td>
 <td>Draw the diagonals of the pentagram to create a regular star pentagram <i>ACEBD</i> inside the pentagon. These diagonals meet forming a smaller regular pentagon in the center of the original pentagon.  The diagonals of that pentagon can be drawn to make an inscribed pentagram which, in turn, bound a yet smaller regular pentagon. And so forth.
 
@@ -233,4 +225,5 @@ This construction is used in the next proposition to circumscribe a regular pent
 <script>
   loadFooter("1996, 1998, 2002");
 </script>
-</BODY></HTML>
+</body>
+</html>

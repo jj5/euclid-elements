@@ -1,4 +1,7 @@
-<HTML><HEAD>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <TITLE>Euclid's Elements, Introduction</TITLE>
 <META name="description" content="This dynamically illustrated edition of Euclid's Elements includes
  13 books on plane geometry, geometric and abstract algebra, number theory, incommensurables, and
@@ -6,12 +9,8 @@
 <META name="keywords" content="Euclid, Elements, geometry, number theory, history, Greek, mathematics,
  triangle, circle, proposition">
 <link rel="stylesheet" type="text/css" href="elements.css">
-<script src="elements.js"></script></HEAD>
-<BODY>
-
-<div id="header"></div>
-<script>loadHeader();</script>
-
+<script src="elements.js"></script></head>
+<body>
 
 <div id="header"></div>
 <script>loadHeader();</script>
@@ -27,16 +26,17 @@
 
 <p>I'm creating this version of Euclid&rsquo;s <i>Elements</i> for a couple of reasons. The main one is to
  rekindle an interest in the <i>Elements,</i> and the web is a great way to do that.  Another reason
- is to show how Java applets can be used to illustrate geometry.  That also helps to bring the
+ is to show how interactive diagrams can be used to illustrate geometry.  That also helps to bring the
  <i>Elements</i> alive.
 
 <p>The text of all 13 Books is complete, and all of the figures are illustrated using the Geometry
  Applet, even those in the last three books on solid geometry that are three-dimensional. I still have
  a lot to write in the guide sections and that will keep me busy for quite a while.
 
-<p>This edition of Euclid&rsquo;s <i>Elements</i> uses a Java applet called the Geometry Applet to
- illustrate the diagrams.  If you enable Java on your browser, then you&rsquo;ll be able to dynamically
- change the diagrams.  In order to see how, please read <a href="usingApplet.html">Using the Geometry
+<p>This edition of Euclid&rsquo;s <i>Elements</i> uses a program called the Geometry Applet to
+ illustrate the diagrams.  It was originally a Java applet; it now runs as JavaScript on an HTML5 canvas
+ (<code>geometry.js</code>), so it works in any modern browser with nothing to install, and you can
+ dynamically change the diagrams.  In order to see how, please read <a href="usingApplet.html">Using the Geometry
  Applet</a> before moving on to the <a href="toc.html">Table of Contents</a>.
 
 <!--
@@ -65,5 +65,5 @@ see the site <a href="http://mathematicallycorrect.com/">Mathematically Correct<
 
 <div id="footer"></div>
 <script>loadFooter("1996, 1997, 1998");</script>
-</BODY>
-</HTML>
+</body>
+</html>

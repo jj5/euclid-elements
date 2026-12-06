@@ -731,101 +731,60 @@ function getTopicForm(prefix) { // prefix is either empty or "../"
   return formString;
 }
 //
-// The header for each proposition page
+// The header for each page: a slim breadcrumb bar.
+// 2026-12-06 claude - NEW: replaces the old logo image map (logo.gif is not in the repository)
 //
 function loadHeader(){
   var book = getbook();
   var prfx = (book == -1)? "" : "../";
   var prop = getprop(book);
-  var headertext = "";
-  if (book == -1) { // This is a page in the main directory
-    headertext += getEuclidLogoMap(prfx);
-  } else if (prop == -1) { // This is a book introduction page
-    headertext += getEuclidLogoMap(prfx);
-    headertext += "<h1>"+booktable[book][1]+"</h1>";  
-  } else { // This is a proposition
-    headertext += '<a class="hover" href="../elements.html">';
-    headertext += "<h1>Euclid's Elements</h1></a>";
-    headertext += '<a class="hover" href="'+booktable[book][0]+'.html">';
-    headertext += "<h1>"+booktable[book][1]+"</h1></a>";  
+  var h = '<nav class="crumbs"><a class="site" href="' + prfx + 'toc.html">Euclid&rsquo;s <i>Elements</i></a>';
+  if (book != -1) {
+    h += '<span class="sep">&rsaquo;</span>';
+    h += '<a href="' + booktable[book][0] + '.html">' + booktable[book][1] + '</a>';
+    if (prop != -1) {
+      h += '<span class="sep">&rsaquo;</span><span class="here">' + proptable[book][prop][1] + '</span>';
+    }
   }
-  document.getElementById("header").innerHTML = headertext;
-}
-// 
-// Euclid logo map
-//
-function getEuclidLogoMap(prfx) { // prfx is empty or "../"
-  var txt = "<center>";
-  txt += '<img src='+prfx+'logo.gif USEMAP="#tocmap"  alt="';
-  txt += "Euclid's Elements";
-  txt += '" height=238 width=245 border=0></a>';
-  txt +=  "</center>";
-  txt +=  '<MAP NAME="tocmap">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="59,88,193,164"   HREF="'+prfx+'"toc.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="160,10,188,31"   HREF="'+prfx+'bookI/bookI.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="194,34,215,70"   HREF="'+prfx+'bookII/bookII.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="215,73,243,98"   HREF="'+prfx+'bookIII/bookIII.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="217,118,242,139" HREF="'+prfx+'bookIV/bookIV.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="208,163,231,185" HREF="'+prfx+'bookV/bookV.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="176,199,203,219" HREF="'+prfx+'bookVI/bookVI.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="134,215,172,236" HREF="'+prfx+'bookVII/bookVII.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="74,215,115,236"  HREF="'+prfx+'bookVIII/bookVIII.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="44,197,72,218"   HREF="'+prfx+'bookIX/bookIX.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="16,163,44,183"   HREF="'+prfx+'bookX/bookX.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="0,121,31,140"    HREF="'+prfx+'bookXI/bookXI.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="0,78,36,98"      HREF="'+prfx+'bookXII/bookXII.html">';
-  txt +=  '<AREA SHAPE="RECT" COORDS="10,32,57,54"     HREF="'+prfx+'bookXIII/bookXIII.html">';
-  txt +=  "</MAP>";
-  return txt;
+  h += '</nav>';
+  if (book != -1 && prop == -1) { // a book introduction page
+    h += '<h1 class="booktitle">' + booktable[book][1] + '</h1>';
+  }
+  document.getElementById("header").innerHTML = h;
 }
 //
 // The footer for each chapter page
+//   1. Different pages have different copyrightDates
+//   2. Links to the next and previous pages depend on the page
 //
 function loadFooter(copyrightDates){
-  //
-  // There are small variants depending on the page
-  //   1. Different pages have different copyrightDates
-  //   2. Links to the next and previous pages depend on the page
-  //
-  var footerText = "";
+  var f = "";
   var book = getbook();
   var prfx = (book == -1)? "" : "../";
   var prop = getprop(book);
-  footerText += "<br><p><hr size=6><p><center>";
-  // build the table of links
-  footerText += "<table><tr valign=top>";
-  if (book == -1) {// This is a page in the main directory
-    footerText += "<td>"+getTopicForm(prfx)+"</td><td>&nbsp;</td>";
-    footerText += "<td>"+getBookForm(prfx)+"</td></tr>";
-  } else if (prop == -1) { // this is the book introduction page
-    footerText += "<td>"+getFirstPageLink(book)+" &nbsp; &nbsp; &nbsp; &nbsp;</td> ";
-    footerText += "<td>"+getPropForm(book)+"</td></tr>";
-    footerText += "<tr valign=top><td>Next: "+getBookLink(book-1+2)+"</td>";
-    footerText += "<td>"+getBookForm(prfx)+"</td></tr>";
-    footerText += "<tr valign=top><td>Previous: "+getBookLink(book-1)+"</td>";
-    footerText += "<td>"+getTopicForm(prfx)+"</td></tr>";
-  } else { // This is a proposition page
-    footerText += "<td>"+getNextProp(book,prop)+" &nbsp; &nbsp; &nbsp; &nbsp; </td>";
-    footerText += "<td>"+getPropForm(book)+"</td></tr>";
-    footerText += "<tr valign=top><td>"+getPreviousProp(book,prop)+"</td>";
-    footerText += "<td>"+getBookForm(prfx)+"</td></tr>";
-    footerText += "<tr valign=top><td>"+getBookLink(book)+"</td>";
-    footerText += "<td>"+getTopicForm(prfx)+"</td></tr>";
+  f += '<hr><div class="pager">';
+  if (book == -1) { // a page in the main directory
+    f += '<div class="selectors">' + getTopicForm(prfx) + getBookForm(prfx) + '</div>';
+  } else {
+    var next, prev;
+    if (prop == -1) { // book introduction
+      next = getBookLink(book-1+2);
+      next = (book < booktable.length-1) ? "Next book: " + next : "";
+      prev = (book > 0) ? "Previous book: " + getBookLink(book-1) : "";
+      f += '<div class="prevnext"><span class="prev">' + prev + '</span>';
+      f += '<span class="first">' + getFirstPageLink(book) + '</span>';
+      f += '<span class="next">' + next + '</span></div>';
+    } else {
+      f += '<div class="prevnext"><span class="prev">' + getPreviousProp(book,prop).replace(/^Previous: /, "&larr; ") + '</span>';
+      f += '<span class="first">' + getBookLink(book) + '</span>';
+      f += '<span class="next">' + getNextProp(book,prop).replace(/^Next: (.*)$/, "$1 &rarr;") + '</span></div>';
+    }
+    f += '<div class="selectors">' + getPropForm(book) + getBookForm(prfx) + getTopicForm(prfx) + '</div>';
   }
-  footerText += "</table></center>"
-  // that finishes the table of links
-  //finish up the footer
-  footerText+="<hr size=6><p>";
-  footerText+="<font size=-1><a href="+prfx+"copyright.html>\u00A9"+copyrightDates+"</a>";
-  footerText+="<br><a href='http://aleph0.clarku.edu/~djoyce/'>David E. Joyce</a>" ;
-  footerText+="<br><img src='"+prfx+"dj.gif'>";
-  footerText+="<br><a href='http://www.clarku.edu/departments/mathcs/'>Department of Mathematics and Computer Science</a>";
-  footerText+="<br><a href='http://www.clarku.edu/'>Clark University</a><br>Worcester, MA 01610";
-  footerText+="</font size>";
-  //
-  // footer is the footer for each chapter page
-  //
-  document.getElementById("footer").innerHTML=footerText;
+  f += '</div>';
+  f += '<p class="credit">&copy;' + copyrightDates + ' <a href="http://aleph0.clarku.edu/~djoyce/">David E. Joyce</a>, ';
+  f += 'Department of Mathematics and Computer Science, Clark University, Worcester, MA 01610</p>';
+  document.getElementById("footer").innerHTML = f;
 }
 // 
   /*
