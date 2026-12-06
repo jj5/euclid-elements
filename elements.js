@@ -18,7 +18,7 @@ var booktable=[
     ["bookXII","Book XII"],
     ["bookXIII","Book XIII"]];
 // proptable is a array of all the definitions and propositions in the 13 subdirectories
-//   first the filename, then the title. 
+//   first the filename, then the title.
 //
 var proptable=[
   [ /* first book */
@@ -31,7 +31,7 @@ var proptable=[
     ["defI7.html","I.Def.7"],
     ["defI8.html","I.Def.8"],
     ["defI9.html","I.Def.9"],
-    ["defI10.html","I.Def.10"],    
+    ["defI10.html","I.Def.10"],
     ["defI11.html","I.Def.11-12"],
     ["defI13.html","I.Def.13-14"],
     ["defI15.html","I.Def.15-18"],
@@ -114,7 +114,7 @@ var proptable=[
     ["defIII2.html","III.Def.2-3"],
     ["defIII4.html","III.Def.4-5"],
     ["defIII6.html","III.Def.6-9"],
-    ["defIII10.html","III.Def.10"],    
+    ["defIII10.html","III.Def.10"],
     ["defIII11.html","III.Def.11"],
     ["propIII1.html","III.1"],
     ["propIII2.html","III.2"],
@@ -247,7 +247,7 @@ var proptable=[
   [ /* seventh book */
     ["defVII1.html","VII.Def.1-2"],
     ["defVII3.html","VII.Def.3-5"],
-    ["defVII6.html","VII.Def.6-10"],  
+    ["defVII6.html","VII.Def.6-10"],
     ["defVII11.html","VII.Def.11-14"],
     ["defVII15.html","VII.Def.15-19"],
     ["defVII20.html","VII.Def.20"],
@@ -481,12 +481,12 @@ var proptable=[
     ["defXI3.html","XI.Def.3-5"],
     ["defXI6.html","XI.Def.6-8"],
     ["defXI9.html","XI.Def.9-10"],
-    ["defXI11.html","XI.Def.11"],    
-    ["defXI12.html","XI.Def.12-13"],    
-    ["defXI14.html","XI.Def.14-17"],    
-    ["defXI18.html","XI.Def.18-20"],    
-    ["defXI21.html","XI.Def.21-23"],    
-    ["defXI24.html","XI.Def.24"],    
+    ["defXI11.html","XI.Def.11"],
+    ["defXI12.html","XI.Def.12-13"],
+    ["defXI14.html","XI.Def.14-17"],
+    ["defXI18.html","XI.Def.18-20"],
+    ["defXI21.html","XI.Def.21-23"],
+    ["defXI24.html","XI.Def.24"],
     ["defXI25.html","XI.Def.15-28"],
     ["propXI1.html","XI.1"],
     ["propXI2.html","XI.2"],
@@ -599,7 +599,7 @@ function getprop(book) { // pass the correct book as found in getbook
 // Prepare a link to the book
 //
 function getBookLink(book) {
-  if (book < 0 || book >= booktable.length) 
+  if (book < 0 || book >= booktable.length)
     return '<a href="../elements.html">Introduction</a>';
   var str = '<a href="../'+booktable[book][0]+'/'+booktable[book][0]+'.html">';
   str += booktable[book][1]+"</a>";
@@ -653,7 +653,7 @@ function getPreviousProp(book,prop){
     return "";
   if (prop == -1 && book == 0) // book I page
     return "";
-  if (prop == -1) { 
+  if (prop == -1) {
     // return previous book page
     --book;
     var previousPropString = "Previous: ";
@@ -661,7 +661,7 @@ function getPreviousProp(book,prop){
     previousPropString += '/'+proptable[book][0][0]+'">';
     previousPropString += proptable[book][0][1]+"</a>";
     return previousPropString;
-  } 
+  }
   if (prop != 0) { // not the first prop in the book
     --prop;
     var previousPropString = "Previous: ";
@@ -738,7 +738,7 @@ function loadHeader(){
   var book = getbook();
   var prfx = (book == -1)? "" : "../";
   var prop = getprop(book);
-  var h = '<nav class="crumbs"><a class="site" href="' + prfx + 'toc.html">Euclid&rsquo;s <i>Elements</i></a>';
+  var h = '<nav class="crumbs"><a class="site" href="' + prfx + 'index.html">Euclid&rsquo;s <i>Elements</i></a>';
   if (book != -1) {
     h += '<span class="sep">&rsaquo;</span>';
     h += '<a href="' + booktable[book][0] + '.html">' + booktable[book][1] + '</a>';
@@ -786,7 +786,7 @@ function loadFooter(copyrightDates){
   f += 'Department of Mathematics and Computer Science, Clark University, Worcester, MA 01610</p>';
   document.getElementById("footer").innerHTML = f;
 }
-// 
+//
   /*
     footerText += "<td>"+getNextProp(book,prop)+"</td>";
     // next the from to select propositions from this book
