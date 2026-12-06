@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <title>Euclid's Elements — Book I, Proposition 1</title>
+  <rect width="160" height="160" rx="22" fill="#f5edda"/>
+  <g fill="none" stroke="#263e4b" stroke-width="4">
+    <circle cx="58" cy="80" r="44"/>
+    <circle cx="102" cy="80" r="44"/>
+  </g>
+  <path d="M58 80 L102 80 L80 41.894882 Z" fill="#ad6236" fill-opacity=".12" stroke="#ad6236" stroke-width="5" stroke-linejoin="round"/>
+</svg>
