@@ -2295,7 +2295,8 @@
     |  Replace an <applet> tag (and its <param> children).          |
     +--------------------------------------------------------------*/
     static fromAppletTag(tag) {
-      const code = (tag.getAttribute('code') || '').replace(/\.class$/i, '');
+      // 2026-12-06 claude - NEW: strip any URL path, as in mountAll
+      const code = (tag.getAttribute('code') || '').replace(/\.class$/i, '').replace(/^.*[\/\\]/, '');
       const params = {};
       for (const p of tag.querySelectorAll('param')) {
         const n = p.getAttribute('name');
@@ -2338,7 +2339,8 @@
       const tags = (root || document).querySelectorAll('applet');
       const made = [];
       for (const tag of tags) {
-        const code = (tag.getAttribute('code') || '').replace(/\.class$/i, '');
+        // 2026-12-06 claude - NEW: the original pages give code as a full URL, so keep only the last path segment
+        const code = (tag.getAttribute('code') || '').replace(/\.class$/i, '').replace(/^.*[\/\\]/, '');
         if (/^(geometry|remote)$/i.test(code)) made.push(GeometryApplet.fromAppletTag(tag));
       }
       return made;
