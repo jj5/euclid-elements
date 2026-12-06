@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry applet test page</title>
+<link rel="stylesheet" type="text/css" href="elements.css">
+<script src="elements.js"></script>
+<script src="geometry.js"></script>
+</head>
+<body>
+
+<div id="header"></div>
+<script>loadHeader();</script>
+
+<h1>Geometry applet test page</h1>
+
+<!-- 2026-12-06 claude - NEW: test page for the JavaScript port of the Geometry applet -->
+
+<h2>1. Classic &lt;applet&gt; tag (I.1, equilateral triangle)</h2>
+<p>Drag <i>A</i> or <i>B</i> (free points); the triangle follows. Drag <i>C</i> (green pivot) to rotate and scale.
+Drag a point that is neither to translate the diagram.
+
+<div id="ap1">
+<applet code="Geometry" height=260 width=340>
+<img src="bookI/propI1.gif" alt="java applet or image">
+<param name=background value="35,19,100">
+<param name=title value="I.1">
+<param name=e[1] value="A;point;free;125,130">
+<param name=e[2] value="B;point;free;215,130">
+<param name=e[3] value="AB;line;connect;A,B">
+<param name=e[4] value="Acirc;circle;radius;A,B">
+<param name=e[5] value="Bcirc;circle;radius;B,A">
+<param name=e[6] value="CD;line;bichord;Bcirc,Acirc;0;0;0">
+<param name=e[7] value="C;point;first;CD;black;green">
+<param name=pivot value=C>
+<param name=e[8] value="AC;line;connect;A,C">
+<param name=e[9] value="BC;line;connect;B,C">
+<param name=e[10] value="AE;line;extend;AB,AB;0;0;0">
+<param name=e[11] value="E;point;last;AE;black;0">
+<param name=e[12] value="BD;line;extend;B,A,A,B;0;0;0">
+<param name=e[13] value="D;point;last;BD;black;0">
+<param name=e[14] value="ABC;polygon;triangle;A,B,C;0;0;0;random">
+</applet>
+</div>
+
+<h2>2. Slider point (Zeno of Sidon)</h2>
+<p>The orange point <i>E</i> slides along the line <i>CD</i>.
+
+<div id="ap2">
+<applet code="Geometry" height=150 width=200>
+<img src="bookI/propI1a.gif" alt="java applet or image">
+<param name=background value="35,19,100">
+<param name=title value="Zeno of Sidon">
+<param name=e[1] value="A;point;free;60,100">
+<param name=e[2] value="B;point;free;140,100">
+<param name=e[3] value="AB;line;connect;A,B">
+<param name=e[4] value="Acirc;circle;radius;A,B">
+<param name=e[5] value="Bcirc;circle;radius;B,A">
+<param name=e[6] value="CD;line;bichord;Bcirc,Acirc;0;0;0">
+<param name=e[7] value="C;point;first;CD">
+<param name=e[8] value="E;point;lineSlider;CD,100,70">
+<param name=e[9] value="ABE;polygon;triangle;A,B,E;0;0;black;random">
+<param name=e[10] value="CE;line;connect;C,E">
+</applet>
+</div>
+
+<h2>3. Created from script with GeometryApplet.mount()</h2>
+<p>A midpoint and a circle, built without any &lt;applet&gt; tag.
+
+<div id="host" style="width:300px; height:220px;"></div>
+<script>
+  GeometryApplet.mount(document.getElementById('host'), {
+    width: 300,
+    height: 220,
+    params: {
+      background: "35,19,100",
+      title: "Mount test",
+      "e[1]": "A;point;free;70,110",
+      "e[2]": "B;point;free;230,110",
+      "e[3]": "AB;line;connect;A,B",
+      "e[4]": "M;point;midpoint;A,B",
+      "e[5]": "circ;circle;radius;M,B"
+    }
+  });
+</script>
+
+<div id="footer"></div>
+</body></html>
