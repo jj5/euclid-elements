@@ -784,6 +784,14 @@ function loadFooter(copyrightDates){
   f += '</div>';
   f += '<p class="credit">&copy;' + copyrightDates + ' <a href="http://aleph0.clarku.edu/~djoyce/">David E. Joyce</a>, ';
   f += 'Department of Mathematics and Computer Science, Clark University, Worcester, MA 01610</p>';
+  // 2026-12-06 claude - NEW: link to the corresponding page of the original site
+  var seg = window.location.pathname.split('/');
+  var orig = seg[seg.length-1];
+  if (orig != "" && orig != "index.html") {
+    if (book != -1) orig = seg[seg.length-2] + "/" + orig;
+    f += '<p class="credit">Original page: <a href="http://aleph0.clarku.edu/~djoyce/java/elements/' + orig + '">';
+    f += 'http://aleph0.clarku.edu/~djoyce/java/elements/' + orig + '</a></p>';
+  }
   document.getElementById("footer").innerHTML = f;
 }
 //
